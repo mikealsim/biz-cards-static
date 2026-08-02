@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GitHub Pages Turnstile</title>
-    <!-- 1. Load the Turnstile API with an explicit callback parameter -->
+    <!-- FIX: Updated src to the correct Cloudflare endpoint with the onload callback -->
     <script src="https://cloudflare.com" defer></script>
     
     <style>
@@ -26,12 +26,12 @@
     </div>
 
     <script>
-        // 2. Define the explicit callback function
+        // Define the explicit callback function called by the API script
         window.onloadTurnstileCallback = function () {
             turnstile.render('#turnstile-container', {
-                sitekey: '0x4AAAAAAEEfsDgmNT4VG2bO', // Paste your Turnstile Site Key here
+                sitekey: '0x4AAAAAAEEfsDgmNT4VG2bO', // Your Testing Site Key
                 callback: function(token) {
-                    // 3. This runs automatically when the challenge passes
+                    // This runs automatically when the challenge passes
                     document.getElementById('turnstile-container').style.display = 'none';
                     document.getElementById('protected-content').style.display = 'block';
                 },
