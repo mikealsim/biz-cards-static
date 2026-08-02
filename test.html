@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub Pages Turnstile</title>
+    <!-- 1. Load the Turnstile API with an explicit callback parameter -->
+    <script src="https://cloudflare.com" defer></script>
+    
+    <style>
+        /* Hide the restricted content by default */
+        #protected-content {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Target container where the widget will load -->
+    <div id="turnstile-container"></div>
+
+    <!-- Content to reveal after passing -->
+    <div id="protected-content">
+        <h1>Welcome!</h1>
+        <p>This content was hidden until you passed the Turnstile check.</p>
+    </div>
+
+    <script>
+        // 2. Define the explicit callback function
+        window.onloadTurnstileCallback = function () {
+            turnstile.render('#turnstile-container', {
+                sitekey: '0x4AAAAAAEEfsDgmNT4VG2bO', // Paste your Turnstile Site Key here
+                callback: function(token) {
+                    // 3. This runs automatically when the challenge passes
+                    document.getElementById('turnstile-container').style.display = 'none';
+                    document.getElementById('protected-content').style.display = 'block';
+                },
+            });
+        };
+    </script>
+</body>
+</html>
