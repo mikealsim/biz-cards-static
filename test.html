@@ -4,34 +4,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GitHub Pages Turnstile</title>
-    <!-- FIX: Updated src to the correct Cloudflare endpoint with the onload callback -->
-    <script src="https://cloudflare.com" defer></script>
-    
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onloadTurnstileCallback" async defer></script>
+
     <style>
-        /* Hide the restricted content by default */
         #protected-content {
             display: none;
         }
     </style>
 </head>
 <body>
-
-    <!-- Target container where the widget will load -->
     <div id="turnstile-container"></div>
-
-    <!-- Content to reveal after passing -->
     <div id="protected-content">
         <h1>Welcome!</h1>
         <p>This content was hidden until you passed the Turnstile check.</p>
     </div>
-
     <script>
-        // Define the explicit callback function called by the API script
         window.onloadTurnstileCallback = function () {
             turnstile.render('#turnstile-container', {
-                sitekey: '0x4AAAAAAEEfsDgmNT4VG2bO', // Your Testing Site Key
+                sitekey: '0x4AAAAAAEEfsDgmNT4VG2bO',
                 callback: function(token) {
-                    // This runs automatically when the challenge passes
                     document.getElementById('turnstile-container').style.display = 'none';
                     document.getElementById('protected-content').style.display = 'block';
                 },
